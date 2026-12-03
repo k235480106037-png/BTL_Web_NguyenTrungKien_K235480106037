@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Website 2 - Tích hợp API Node-RED</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #eef2f5; color: #333; }
+        .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 650px; margin: 0 auto 20px auto; }
+        h1 { color: #28a745; border-bottom: 2px solid #28a745; padding-bottom: 10px; }
+        h2 { color: #0056b3; margin-top: 0; }
+        p { font-size: 16px; line-height: 1.6; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #0056b3; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>BÀI TẬP LỚN - WEBSITE 2</h1>
+        <p><strong>Họ và tên:</strong> Nguyễn Trung Kiên</p>
+        <p><strong>Mã sinh viên:</strong> K235480106037</p>
+        <p><strong>Lớp:</strong> K59KTP.K01</p>
+        <p><strong>Môn học:</strong> Phát triển ứng dụng trên nền web</p>
+    </div>
+
+    <div class="card">
+        <h2>Dữ liệu động từ API (/api/tacke)</h2>
+        <div id="status">Đang tải dữ liệu từ API...</div>
+        <table id="dataTable" style="display:none;">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên sinh viên</th>
+                    <th>Số tiền (Money)</th>
+                </tr>
+            </thead>
+            <tbody id="studentBody"></tbody>
+        </table>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

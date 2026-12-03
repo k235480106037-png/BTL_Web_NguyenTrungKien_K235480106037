@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: btl_nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./html:/usr/share/nginx/html
+    depends_on:
+      - nodered
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: btl_nodered
+    restart: always
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+
+  mariadb:
+    image: mariadb:10.6
+    container_name: btl_mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: btl_web_db
+      MYSQL_USER: kiennguyen
+      MYSQL_PASSWORD: kienpassword
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: btl_phpmyadmin
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: mariadb
+      MYSQL_ROOT_PASSWORD: rootpassword
+    depends_on:
+      - mariadb
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: btl_cloudflared
+    restart: always
+    command: tunnel --no-autoupdate run --token eyJhIjoiNTQwMGUyYTVhODNkNGM0MmRlNGExMmQ5NTIzYjIxMTgiLCJ0IjoiODYwMmNkNjktNDBkNy00MDg3LTg4ODItYjEyNmYxYWE0ZTgwIiwicyI6Ik5USmlaVEpsTmprdFl6SmlNaTAwTUdZeUxUazVPREl0T1dFd1pqYzVNR1ZsWW1ZeSJ9
+
+volumes:
+  nodered_data:
+  db_data:
